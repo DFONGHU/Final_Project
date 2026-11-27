@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>消失的防線：澳門炮台的空間敘事與記憶地圖</title>
+<style>
+:root {
+  --green: #00785D;
+  --deep-green: #005F49;
+  --khaki: #F0E68C;
+  --khaki-dark: #D8CB72;
+  --brown: #5A3A22;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.10) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 76%, rgba(255,255,255,.08) 0 2px, transparent 3px),
+    linear-gradient(145deg, var(--green), var(--deep-green));
+  color: #fff;
+  font-family: "Times New Roman", Times, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 64px);
+}
+.bg-photo {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  opacity: .46;
+  filter: saturate(.94) contrast(1.03);
+  -webkit-mask-image: linear-gradient(var(--mask-angle), #000 5%, transparent 82%);
+  mask-image: linear-gradient(var(--mask-angle), #000 5%, transparent 82%);
+}
+.bg-photo.left {
+  top: 0; left: 0;
+  width: min(44vw, 700px); height: 100%;
+  background-image: url("images/C__Users_danielfong_Downloads_Final Project_Facebook_Group_Photos_P_G02_01.jpg");
+  background-position: center;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 72%, transparent 100%);
+}
+.bg-photo.top-right {
+  top: 0; right: 0;
+  width: min(43vw, 680px); height: 52%;
+  background-image: url("images/C__Users_danielfong_Downloads_Final Project_Facebook_Group_Photos_P_G02_11.jpg");
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 90%, transparent 100%), linear-gradient(to right, transparent 0%, #000 48%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 90%, transparent 100%), linear-gradient(to right, transparent 0%, #000 48%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.bg-photo.bottom-right {
+  top: 48%; right: 0;
+  width: min(43vw, 680px); height: 52%;
+  background-image: url("images/C__Users_danielfong_Downloads_Final Project_Facebook_Group_Photos_P_G02_07(2).jpg");
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%), linear-gradient(to right, transparent 0%, #000 48%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%), linear-gradient(to right, transparent 0%, #000 48%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.home {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  text-align: center;
+}
+.eyebrow {
+  margin: 0 0 28px;
+  font-size: 13px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  opacity: .78;
+}
+.title-line {
+  margin: 0 auto 22px;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+.title-line.zh {
+  font-family: "宋体", SimSun, "Songti TC", serif;
+  font-size: clamp(28px, 4.2vw, 52px);
+  font-weight: 600;
+}
+.title-line.en,
+.title-line.pt {
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(18px, 1.55vw, 23px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.title-line.en { font-style: italic; }
+.rule {
+  width: 92px;
+  height: 3px;
+  margin: 34px auto;
+  background: var(--khaki);
+  border-radius: 999px;
+  opacity: .9;
+}
+.lang-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.lang-btn {
+  min-width: 172px;
+  padding: 14px 24px;
+  border: 1px solid var(--khaki-dark);
+  border-radius: 10px;
+  background: var(--khaki);
+  color: var(--brown);
+  font: 700 17px/1.2 "Times New Roman", Times, serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.lang-btn.zh { font-family: "宋体", SimSun, "Songti TC", serif; }
+.lang-btn:hover,
+.lang-btn:focus-visible {
+  transform: translateY(-2px);
+  background: #FFF4B8;
+  box-shadow: 0 12px 30px rgba(0,0,0,.24);
+  outline: 3px solid rgba(255,255,255,.35);
+  outline-offset: 3px;
+}
+/* ---- Side arrows and sliding panels (鳴謝 / 簡介) ---- */
+.side-arrow {
+  position: fixed;
+  top: 50%;
+  z-index: 20;
+  width: 46px;
+  height: 78px;
+  transform: translateY(-50%);
+  border: 1px solid var(--khaki-dark);
+  background: var(--khaki);
+  color: var(--brown);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.28);
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.side-arrow.left  { left: 0;  border-radius: 0 12px 12px 0; }
+.side-arrow.right { right: 0; border-radius: 12px 0 0 12px; }
+.side-arrow .arrow-glyph {
+  display: block;
+  font: 700 30px/1 "Times New Roman", Times, serif;
+}
+.side-arrow:hover,
+.side-arrow:focus-visible {
+  background: #FFF4B8;
+  box-shadow: 0 8px 26px rgba(0,0,0,.34);
+  outline: none;
+}
+.side-arrow.left:hover  { transform: translateY(-50%) translateX(3px); }
+.side-arrow.right:hover { transform: translateY(-50%) translateX(-3px); }
+.side-arrow:focus-visible { outline: 3px solid rgba(255,255,255,.55); outline-offset: 2px; }
+
+.panel-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(0, 24, 18, .46);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.panel-scrim.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .3s ease, visibility 0s linear 0s;
+}
+
+.side-panel {
+  position: fixed;
+  top: 0; bottom: 0;
+  z-index: 30;
+  width: min(540px, 92vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 36px 36px 64px;
+  background: #F8F5E9;
+  color: #2E2A22;
+  box-shadow: 0 0 44px rgba(0,0,0,.32);
+  visibility: hidden;
+  transition: transform .36s cubic-bezier(.22,.61,.36,1), visibility 0s linear .36s;
+}
+.side-panel.left  { left: 0;  transform: translateX(-104%); }
+.side-panel.right { right: 0; transform: translateX(104%); }
+.side-panel.open {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform .36s cubic-bezier(.22,.61,.36,1), visibility 0s linear 0s;
+}
+.side-panel::-webkit-scrollbar { width: 8px; }
+.side-panel::-webkit-scrollbar-thumb { background: #C9BE90; border-radius: 8px; }
+.panel-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border: 1px solid var(--khaki-dark);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--brown);
+  font: 700 20px/1 "Times New Roman", Times, serif;
+  cursor: pointer;
+}
+.panel-close:hover { background: var(--khaki); }
+.side-panel h2 {
+  margin: 0 44px 22px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--khaki-dark);
+  font: 700 26px/1.3 "宋体", SimSun, "Songti TC", serif;
+  color: var(--deep-green);
+}
+.side-panel h3 {
+  margin: 28px 0 12px;
+  font: 700 19px/1.4 "宋体", SimSun, "Songti TC", serif;
+  color: var(--deep-green);
+}
+.side-panel p,
+.side-panel li {
+  font: 15px/1.95 "宋体", SimSun, "Songti TC", serif;
+  text-align: justify;
+}
+.side-panel p { margin: 0 0 16px; }
+.side-panel b { color: var(--deep-green); }
+.thanks-list, .notes-list, .questions { margin: 0 0 20px; padding-left: 24px; }
+.thanks-list li { padding: 2px 0; }
+.thanks-list li::marker { color: var(--green); }
+.notes-list { list-style: disc; }
+.notes-list li { margin-bottom: 8px; }
+.questions li { margin-bottom: 14px; }
+.panel-lang {
+  display: flex;
+  gap: 6px;
+  margin: 0 44px 20px 0;
+}
+.lang-tab {
+  padding: 5px 13px;
+  border: 1px solid var(--khaki-dark);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--brown);
+  font: 700 12px/1.2 "宋体", SimSun, "Times New Roman", serif;
+  cursor: pointer;
+}
+.lang-tab:hover { background: #FFF4B8; }
+.lang-tab.active {
+  background: var(--green);
+  border-color: var(--deep-green);
+  color: #fff;
+}
+.lang-tab:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.panel-content[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .eyebrow { margin-bottom: 18px; }
+  .title-line { margin-bottom: 18px; }
+  .title-line.en, .title-line.pt { white-space: normal; }
+  .rule { margin: 24px auto; }
+  .lang-btn { min-width: 140px; padding: 12px 18px; }
+  .side-arrow { width: 38px; height: 66px; }
+  .side-arrow .arrow-glyph { font-size: 26px; }
+  .panel-lang { margin-bottom: 16px; }
+  .lang-tab { padding: 4px 10px; }
+  .side-panel { padding: 30px 22px 56px; }
+  .side-panel h2 { font-size: 22px; }
+  .side-panel p, .side-panel li { font-size: 14px; line-height: 1.85; }
+}
+</style>
+</head>
+<body>
+<div class="bg-photo left" aria-hidden="true"></div>
+<div class="bg-photo top-right" aria-hidden="true"></div>
+<div class="bg-photo bottom-right" aria-hidden="true"></div>
+<main class="home">
+  <p class="eyebrow">Digital Humanities Project, CUHK · 香港中文大學數位人文專案</p>
+
+  <h1 class="title-line zh">消失的防線：澳門炮台的空間敘事與記憶地圖</h1>
+  <h2 class="title-line en">The Vanished Defenses: A Spatial Narrative and Memory Map of Macau’s Fortresses</h2>
+  <h2 class="title-line pt">As Defesas Desaparecidas: Uma Narrativa Espacial e Mapa de Memória das Fortalezas de Macau</h2>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <nav class="lang-buttons" aria-label="Language selection">
+    <a class="lang-btn zh" href="index_chinese.html">繁體中文</a>
+    <a class="lang-btn" href="index_english.html">English</a>
+    <a class="lang-btn" href="index_portuguese.html">Português</a>
+  </nav>
+</main>
+
+<div class="panel-scrim" id="panelScrim"></div>
+
+<button type="button" class="side-arrow left" id="ackBtn" aria-label="開啟鳴謝" aria-expanded="false" title="鳴謝">
+  <span class="arrow-glyph" aria-hidden="true">→</span>
+</button>
+<button type="button" class="side-arrow right" id="introBtn" aria-label="開啟簡介" aria-expanded="false" title="簡介">
+  <span class="arrow-glyph" aria-hidden="true">←</span>
+</button>
+
+<aside class="side-panel left" id="ackPanel" aria-label="鳴謝" aria-hidden="true">
+  <button type="button" class="panel-close" data-close aria-label="關閉">×</button>
+  <div class="panel-lang" role="group" aria-label="語言 / Language / Idioma">
+    <button type="button" class="lang-tab active" data-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" class="lang-tab" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" class="lang-tab" data-lang="pt" aria-pressed="false">PT</button>
+  </div>
+  <div class="panel-content" data-panel-lang="zh">
+    <h2>鳴謝</h2>
+    <ul class="thanks-list">
+      <li>QGIS開發團隊</li>
+      <li>Voyant Tools開發團隊</li>
+      <li>澳門文化體育局</li>
+      <li>澳門旅遊局</li>
+      <li>澳門土地工務局</li>
+      <li>澳門檔案館</li>
+      <li>澳門博物館</li>
+      <li>澳門藝術博物館</li>
+      <li>澳門基金會 - 「澳門記憶」</li>
+      <li>Facebook群組 - 「老餅話當年」</li>
+      <li>Facebook群組 - 「澳門懷舊收藏學會」</li>
+      <li>Facebook群組 - 「濠鏡澳懷古」</li>
+      <li>澳門科技大學圖書館 - 「特色館藏平台」</li>
+      <li>香港中文大學人類學系</li>
+    </ul>
+    <h3>備註</h3>
+    <ul class="notes-list">
+      <li>平台偏見：社交媒體用戶不代表全部公眾。</li>
+      <li>語言文本問題：中文、英文、葡文的話語可能呈現不同的炮台敘事。</li>
+      <li>數據不確定性：消失炮台的位置精度存在偏差、OCR 錯誤率、社交媒體的平台偏見。</li>
+      <li>工具局限性：QGIS 的 DEM 精度、網絡分析的邊界設定、描述性存在局限。</li>
+      <li>審查持續性：貫穿數據收集、分析、呈現的持續實踐。</li>
+    </ul>
+  </div>
+  <div class="panel-content" data-panel-lang="en" hidden>
+    <h2>Acknowledgements</h2>
+    <ul class="thanks-list">
+      <li>QGIS Development Team</li>
+      <li>Voyant Tools Development Team</li>
+      <li>Macao Culture and Sports Bureau</li>
+      <li>Macao Government Tourism Office</li>
+      <li>Macao Land, Public Works and Transport Bureau</li>
+      <li>Macao Archives</li>
+      <li>Macao Museum</li>
+      <li>Macao Museum of Art</li>
+      <li>Macao Foundation – "Macao Memory"</li>
+      <li>Facebook Group – "老餅話當年" (Old-timers Talk About the Past)</li>
+      <li>Facebook Group – "澳門懷舊收藏學會" (Macao Nostalgia Collectors' Association)</li>
+      <li>Facebook Group – "濠鏡澳懷古" (Haojing Macao: Reflections on the Past)</li>
+      <li>Macao University of Science and Technology Library – "Special Collections Platform"</li>
+      <li>Department of Anthropology, The Chinese University of Hong Kong</li>
+    </ul>
+    <h3>Notes</h3>
+    <ul class="notes-list">
+      <li>Platform bias: social media users do not represent the entire public.</li>
+      <li>Language and text issues: Chinese, English and Portuguese discourses may present different narratives of the fortresses.</li>
+      <li>Data uncertainty: the positional accuracy of vanished fortresses, OCR error rates, and platform bias in social media.</li>
+      <li>Tool limitations: DEM precision in QGIS, boundary settings in network analysis, and the limits of descriptive approaches.</li>
+      <li>Continuous review: an ongoing practice throughout data collection, analysis and presentation.</li>
+    </ul>
+  </div>
+  <div class="panel-content" data-panel-lang="pt" hidden>
+    <h2>Agradecimentos</h2>
+    <ul class="thanks-list">
+      <li>Equipa de desenvolvimento do QGIS</li>
+      <li>Equipa de desenvolvimento do Voyant Tools</li>
+      <li>Direção dos Serviços de Cultura e Desporto de Macau</li>
+      <li>Direção dos Serviços de Turismo de Macau</li>
+      <li>Direção dos Serviços de Solos, Obras Públicas e Transportes de Macau</li>
+      <li>Arquivo de Macau</li>
+      <li>Museu de Macau</li>
+      <li>Museu de Arte de Macau</li>
+      <li>Fundação Macau – "Memória de Macau"</li>
+      <li>Grupo do Facebook – "老餅話當年" (Antigos falam do passado)</li>
+      <li>Grupo do Facebook – "澳門懷舊收藏學會" (Associação de Colecionadores Nostálgicos de Macau)</li>
+      <li>Grupo do Facebook – "濠鏡澳懷古" (Haojing Macau: recordações do passado)</li>
+      <li>Biblioteca da Universidade de Ciência e Tecnologia de Macau – "Plataforma de Coleções Especiais"</li>
+      <li>Departamento de Antropologia da Universidade Chinesa de Hong Kong</li>
+    </ul>
+    <h3>Notas</h3>
+    <ul class="notes-list">
+      <li>Viés da plataforma: os utilizadores das redes sociais não representam todo o público.</li>
+      <li>Questões linguísticas e textuais: os discursos em chinês, inglês e português podem apresentar narrativas diferentes sobre as fortalezas.</li>
+      <li>Incerteza dos dados: imprecisão na localização das fortalezas desaparecidas, taxas de erro do OCR e viés da plataforma nas redes sociais.</li>
+      <li>Limitações das ferramentas: precisão do DEM no QGIS, definição de limites na análise de redes e limitações da abordagem descritiva.</li>
+      <li>Revisão contínua: uma prática permanente ao longo da recolha, análise e apresentação dos dados.</li>
+    </ul>
+  </div>
+</aside>
+
+<aside class="side-panel right" id="introPanel" aria-label="簡介" aria-hidden="true">
+  <button type="button" class="panel-close" data-close aria-label="關閉">×</button>
+  <div class="panel-lang" role="group" aria-label="語言 / Language / Idioma">
+    <button type="button" class="lang-tab active" data-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" class="lang-tab" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" class="lang-tab" data-lang="pt" aria-pressed="false">PT</button>
+  </div>
+  <div class="panel-content" data-panel-lang="zh">
+    <h2>簡介</h2>
+    <p>本專案為香港中文大學人類學系課程 ANTH3323B/5323B「考古學與人類學的數字人文」（Digital Humanities for Archaeology and Anthropology）作業，以展示運用課程教學的部分數位工具操作。</p>
+    <p>本專案以「消失的防線：澳門炮台的空間敘事與記憶地圖」為題，目的在於透過數位工具，呈現澳門炮台的空間關係、網絡結構、時間層疊、話語變遷與數位記憶。澳門炮台，不是孤立的軍事遺跡，而是一個動態的防禦景觀與關係網絡——它隨海岸線、政治權力、城市擴張而不斷被建造、廢棄、拆除、改建、再利用，而炮台在網絡中的位置，影響了它的歷史命運。惟目前為止，仍未有一個數位可視化的方式將其一一呈現。</p>
+    <p>本專案不只盤點澳門炮台，而是追問四個層次的問題：</p>
+    <ol class="questions">
+      <li><b>空間邏輯：</b>澳門炮台的選址如何反映葡萄牙人對航道、港口、城牆與跨界通道的控制意圖？炮台之間的互視性、火力覆蓋與信號傳遞如何構成一個防禦網絡？</li>
+      <li><b>網絡結構：</b>哪些炮台是網絡的樞紐或中介？澳門炮台是否形成「小世界」或「無標度」結構？這些網絡位置與炮台的歷史命運（保留、改建、拆除）有何關係？</li>
+      <li><b>時間變遷：</b>炮台如何從軍事設施轉變為氣象台、博物館、酒店、童軍總會、旅遊大學？消失的炮台在原址留下了什麼痕跡？填海、拆城牆、改建如何改變炮台的網絡結構？</li>
+      <li><b>記憶與敘事：</b>不同群體（葡萄牙殖民者、清朝官員、澳門居民、現代遊客）對同一炮台有不同的空間認知與記憶，這些差異如何在地圖、文本與數位平台中呈現？「炮台」的話語如何從「軍事防禦」轉向「城市發展」再轉向「文化遺產」？</li>
+    </ol>
+    <p>縱使專案最終成果本身不能直接回答上述問題，但透過收集所得的數據，利用數位工具呈現可視化的功能，可有助分析與澳門炮台有關的研究，如歷史資訊、群體記憶、網絡話語、城市脈絡等與人文學科相關的議題。同時能昐夠呈現出，現有資源對學科日後的發展和方向。</p>
+  </div>
+  <div class="panel-content" data-panel-lang="en" hidden>
+    <h2>Introduction</h2>
+    <p>This project is an assignment for the course ANTH3323B/5323B "Digital Humanities for Archaeology and Anthropology" offered by the Department of Anthropology at The Chinese University of Hong Kong, demonstrating some of the digital tools taught in the course.</p>
+    <p>Entitled "The Vanished Defenses: A Spatial Narrative and Memory Map of Macao's Fortresses", the project uses digital tools to present the spatial relations, network structure, temporal layering, discursive shifts and digital memory of Macao's fortresses. Macao's fortresses are not isolated military relics, but a dynamic defensive landscape and a network of relations — continually built, abandoned, demolished, remodelled and repurposed alongside changes in coastline, political power and urban expansion; a fortress's position within the network shaped its historical fate. To date, however, no digital visualisation has presented them in their entirety.</p>
+    <p>Rather than merely inventorying Macao's fortresses, the project asks questions at four levels:</p>
+    <ol class="questions">
+      <li><b>Spatial logic:</b> How does the siting of Macao's fortresses reflect Portuguese intentions to control waterways, harbours, city walls and cross-border passages? How did intervisibility, fire coverage and signal transmission among fortresses form a defensive network?</li>
+      <li><b>Network structure:</b> Which fortresses acted as hubs or brokers in the network? Did Macao's fortresses form a "small-world" or "scale-free" structure? How did these network positions relate to their historical fates (preservation, remodelling, demolition)?</li>
+      <li><b>Temporal change:</b> How did fortresses transform from military facilities into observatories, museums, hotels, scout associations and a tourism university? What traces did vanished fortresses leave at their original sites? How did land reclamation, the demolition of city walls and remodelling alter the fortress network?</li>
+      <li><b>Memory and narrative:</b> Different groups (Portuguese colonists, Qing officials, Macao residents and modern tourists) held different spatial perceptions and memories of the same fortress — how are these differences represented in maps, texts and digital platforms? How did the discourse of "fortress" shift from "military defence" to "urban development" and then to "cultural heritage"?</li>
+    </ol>
+    <p>Although the final output of the project cannot directly answer all of the above questions, the data collected and the visualisation functions demonstrated through digital tools can help analyse research on Macao's fortresses — historical information, collective memory, online discourse, urban context and other humanities-related topics. It also aims to show what existing resources can offer for the future development and direction of the discipline.</p>
+  </div>
+  <div class="panel-content" data-panel-lang="pt" hidden>
+    <h2>Introdução</h2>
+    <p>Este projeto é um trabalho do curso ANTH3323B/5323B "Digital Humanities for Archaeology and Anthropology" (Humanidades Digitais para a Arqueologia e a Antropologia) do Departamento de Antropologia da Universidade Chinesa de Hong Kong, destinado a demonstrar algumas das ferramentas digitais ensinadas no curso.</p>
+    <p>Intitulado "As Defesas Desaparecidas: Uma Narrativa Espacial e Mapa de Memória das Fortalezas de Macau", o projeto utiliza ferramentas digitais para apresentar as relações espaciais, a estrutura de redes, a sobreposição temporal, as mudanças discursivas e a memória digital das fortalezas de Macau. As fortalezas de Macau não são ruínas militares isoladas, mas uma paisagem defensiva dinâmica e uma rede de relações — continuamente construídas, abandonadas, demolidas, remodeladas e reaproveitadas ao longo das alterações da costa, do poder político e da expansão urbana; a posição de uma fortaleza na rede influenciou o seu destino histórico. Contudo, até agora, não existia uma visualização digital que as apresentasse uma a uma.</p>
+    <p>Mais do que simplesmente inventariar as fortalezas de Macau, o projeto coloca questões em quatro níveis:</p>
+    <ol class="questions">
+      <li><b>Lógica espacial:</b> Como é que a localização das fortalezas de Macau reflete a intenção portuguesa de controlar canais navegáveis, portos, muralhas e passagens transfronteiriças? Como é que a intervisibilidade, a cobertura de fogo e a transmissão de sinais entre fortalezas formaram uma rede defensiva?</li>
+      <li><b>Estrutura da rede:</b> Quais as fortalezas que funcionaram como nós ou intermediários da rede? As fortalezas de Macau formaram uma estrutura de "mundo pequeno" ou "livre de escala"? Como se relacionam essas posições na rede com o destino histórico das fortalezas (conservação, remodelação, demolição)?</li>
+      <li><b>Mudança temporal:</b> Como é que as fortalezas se transformaram de instalações militares em observatórios, museus, hotéis, associações de escuteiros e uma universidade de turismo? Que vestígios deixaram as fortalezas desaparecidas nos seus locais originais? Como é que o aterro, a demolição das muralhas e as remodelações alteraram a estrutura da rede de fortalezas?</li>
+      <li><b>Memória e narrativa:</b> Diferentes grupos (colonos portugueses, funcionários da dinastia Qing, residentes de Macau e turistas atuais) tinham perceções e memórias espaciais diferentes da mesma fortaleza — como é que estas diferenças se manifestam em mapas, textos e plataformas digitais? Como é que o discurso sobre a "fortaleza" passou de "defesa militar" para "desenvolvimento urbano" e depois para "património cultural"?</li>
+    </ol>
+    <p>Embora o resultado final do projeto não possa responder diretamente a todas as questões acima, os dados recolhidos e as funções de visualização proporcionadas pelas ferramentas digitais podem ajudar a analisar temas relacionados com as fortalezas de Macau, como informação histórica, memória coletiva, discurso em rede e contexto urbano, entre outros temas das ciências humanas. Pretende-se ainda evidenciar o que os recursos existentes podem oferecer para o desenvolvimento futuro e a orientação da disciplina.</p>
+  </div>
+</aside>
+
+<script>
+(function () {
+  var scrim = document.getElementById('panelScrim');
+  var panels = { ack: document.getElementById('ackPanel'), intro: document.getElementById('introPanel') };
+  var buttons = { ack: document.getElementById('ackBtn'), intro: document.getElementById('introBtn') };
+  var current = null;
+
+  function close() {
+    if (!current) return;
+    panels[current].classList.remove('open');
+    panels[current].setAttribute('aria-hidden', 'true');
+    buttons[current].setAttribute('aria-expanded', 'false');
+    current = null;
+    scrim.classList.remove('open');
+  }
+  function open(which) {
+    if (current === which) { close(); return; }
+    close();
+    current = which;
+    panels[which].classList.add('open');
+    panels[which].setAttribute('aria-hidden', 'false');
+    buttons[which].setAttribute('aria-expanded', 'true');
+    panels[which].scrollTop = 0;
+    scrim.classList.add('open');
+  }
+  var panelLang = 'zh';
+  function setPanelLang(lang) {
+    panelLang = lang;
+    document.querySelectorAll('.lang-tab').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel-content').forEach(function (c) {
+      c.hidden = c.getAttribute('data-panel-lang') !== lang;
+    });
+    document.querySelectorAll('.side-panel').forEach(function (p) { p.scrollTop = 0; });
+  }
+  document.querySelectorAll('.lang-tab').forEach(function (b) {
+    b.addEventListener('click', function () { setPanelLang(b.getAttribute('data-lang')); });
+  });
+  buttons.ack.addEventListener('click', function () { open('ack'); });
+  buttons.intro.addEventListener('click', function () { open('intro'); });
+  scrim.addEventListener('click', close);
+  document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
